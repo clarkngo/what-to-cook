@@ -11,7 +11,7 @@ Open `recipes.js`, copy one of the recipe blocks, change it, and commit. This wo
 | `id` | Used in the link. Lowercase words with dashes, and unique |
 | `title`, `summary` | Name and one-line description |
 | `minutes`, `serves` | Total time, and the servings the amounts are written for |
-| `tags` | Each new tag becomes a filter on the home page |
+| `tags` | Each new tag becomes a button on the home page that picks a random dish with that tag. Start with the cuisine: `Filipino`, `Italian`, `Chinese` or `Japanese` |
 | `color` | `jade`, `yolk`, `plum`, `chili`, `sea` or `lime` |
 | `photo` | Optional. Put a square picture in `photos/` and write `"photos/name.jpg"` |
 | `art` | Optional drawing from `art.js`. With no `art` or `photo`, a plain bowl is shown |
@@ -20,6 +20,19 @@ Open `recipes.js`, copy one of the recipe blocks, change it, and commit. This wo
 | `tip` | Optional note under the method |
 
 Amounts scale with servings, so avoid repeating exact amounts inside the steps or notes.
+
+## Add a lesson
+
+The Learn to cook page reads `lessons.js`. Copy a block and change it. `id`, `title`, `summary`, `minutes`, `color`, `photo`, `art` and `tip` work as they do for recipes.
+
+| Field | What it does |
+| --- | --- |
+| `needTitle`, `need` | Heading and list of what you need, written like recipe ingredients |
+| `steps` | Plain text, one per step |
+| `why` | `["name", "explanation"]` for each reason it works |
+| `choicesTitle`, `choices` | Optional second list in the same format |
+| `practice` | Optional list of recipe `id`s that use the technique |
+| `source` | Optional video: `title`, `by`, `url`, and `recipe` as `["text", "link"]` |
 
 ## Run it locally
 
