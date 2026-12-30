@@ -17,8 +17,9 @@ Open `recipes.js`, copy one of the recipe blocks, change it, and commit. This wo
 | `art` | Optional drawing from `art.js`. With no `art` or `photo`, a plain bowl is shown |
 | `ingredients` | `[amount, "unit", "name", "optional note"]`. Use `null` for "to taste" |
 | `steps` | `"text"`, or `["text", 5]` to add a 5-minute timer |
+| `chef` | Optional chef’s note under the method, for your own trick |
 | `tip` | Optional note under the method |
-| `trivia` | Optional fun fact, shown below the tip |
+| `trivia` | Optional fun fact, shown below the tip. For several paragraphs, use `["one", "two"]` |
 | `pairs` | Optional list of recipe `id`s that go well with it |
 | `source` | Optional video you learned it from: `{ title: "...", by: "...", url: "..." }` |
 
