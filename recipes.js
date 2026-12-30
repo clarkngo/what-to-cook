@@ -528,7 +528,8 @@ const RECIPES = [
       "Drain the cabbage well. Slice the pork into strips and serve with the cabbage, sauce, lemon and rice."
     ],
     tip: "No tonkatsu sauce? Mix 4 parts ketchup with 2 parts Worcestershire, 1 part soy sauce and 1 part sugar.",
-    source: { title: "The Best Tonkatsu You’ll Ever Make (Restaurant-Quality)", by: "Chef Taka Sakaeda, Epicurious 101", url: "https://www.youtube.com/watch?v=AtgqMOi2Ze4" }
+    source: { title: "The Best Tonkatsu You’ll Ever Make (Restaurant-Quality)", by: "Chef Taka Sakaeda, Epicurious 101", url: "https://www.youtube.com/watch?v=AtgqMOi2Ze4" },
+    pairs: ["sesame-cabbage"]
   },
   {
     id: "pork-adobo",
@@ -694,6 +695,66 @@ const RECIPES = [
       "Season with pepper and more fish sauce. Serve hot with rice."
     ],
     tip: "Do not hold back on the ginger, since it carries the whole soup. Boiling hard makes the broth cloudy, so keep it at a gentle simmer."
+  },
+  {
+    id: "sauteed-mushrooms",
+    title: "Sautéed mushrooms",
+    summary: "Golden, garlicky and buttery. A quick appetizer to share while dinner cooks.",
+    minutes: 15,
+    serves: 4,
+    tags: ["Appetizer", "Meatless"],
+    color: "chili",
+    art: "mushrooms",
+    ingredients: [
+      [1, "lb", "cremini or button mushrooms", "halved, or quartered if large"],
+      [1, "tbsp", "olive oil"],
+      [2, "tbsp", "butter"],
+      [3, "clove", "garlic", "minced"],
+      [2, "tsp", "soy sauce"],
+      [1, "tsp", "lemon juice"],
+      [1, "tbsp", "chopped parsley"],
+      [null, "", "salt and black pepper"],
+      [null, "", "toasted bread, to serve"]
+    ],
+    steps: [
+      "Wipe the mushrooms clean with a damp towel and cut them to about the same size.",
+      ["Heat the oil in your widest pan over medium-high. Add the mushrooms cut side down in one layer and leave them alone until deep golden.", 4],
+      ["Stir and keep cooking until the pan is dry and the mushrooms are browned all over.", 4],
+      ["Lower the heat to medium. Add the butter and garlic and stir until the garlic smells sweet.", 1],
+      "Add the soy sauce and toss until it coats the mushrooms. Take the pan off the heat and stir in the lemon juice and parsley.",
+      "Taste, then season with pepper and a little salt if needed. Serve hot with toasted bread."
+    ],
+    tip: "Give the mushrooms room. In a crowded pan they steam instead of browning, so cook a big batch in two rounds."
+  },
+  {
+    id: "sesame-cabbage",
+    title: "Shredded cabbage with sesame dressing",
+    summary: "Cold, crisp cabbage with a nutty Japanese sesame dressing. Made to go with tonkatsu.",
+    minutes: 15,
+    serves: 4,
+    tags: ["Japanese", "Side", "Meatless"],
+    color: "sea",
+    art: "sesameCabbage",
+    ingredients: [
+      [6, "cup", "green cabbage", "very finely shredded"],
+      [3, "tbsp", "toasted white sesame seeds", "plus extra to finish"],
+      [3, "tbsp", "Japanese mayonnaise", "such as Kewpie"],
+      [1, "tbsp", "soy sauce"],
+      [1, "tbsp", "rice vinegar"],
+      [1, "tbsp", "sugar"],
+      [1, "tsp", "toasted sesame oil"],
+      [1, "tbsp", "water", "to thin, as needed"]
+    ],
+    steps: [
+      "Shred the cabbage as thinly as you can, with a sharp knife, mandoline or wide vegetable peeler.",
+      ["Soak the cabbage in ice water until crisp.", 10],
+      "Meanwhile, grind the sesame seeds in a mortar or spice grinder until mostly fine and fragrant. Stop before they turn to paste.",
+      "Whisk the ground sesame with the mayonnaise, soy sauce, vinegar, sugar and sesame oil. Thin with water until it pours easily.",
+      "Drain the cabbage and spin or pat it very dry, so the dressing clings.",
+      "Pile the cabbage high, spoon over the dressing and finish with whole sesame seeds."
+    ],
+    tip: "The dressing keeps for about 3 days in the fridge. Dress the cabbage just before eating so it stays crisp.",
+    pairs: ["tonkatsu"]
   }
 ];
 

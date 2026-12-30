@@ -56,6 +56,7 @@ const duration = m => [m >= 60 && `${Math.floor(m / 60)} hr`, m % 60 && `${m % 6
 const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 const video = s => s ? `<section class="video" aria-labelledby="source-title"><h2 id="source-title">Watch the video</h2>
   <p class="source">${link(s.url, s.title)}<br>${esc(s.by)}${s.recipe ? `<br>${link(s.recipe[1], s.recipe[0])}` : ""}</p></section>` : "";
+const buttons = ids => `<ul class="practice">${ids.map(byId).filter(Boolean).map(r => `<li><a class="btn line" href="#/${r.id}">${esc(r.title)}</a></li>`).join("")}</ul>`;
 const stepOf = s => Array.isArray(s) ? { text: s[0], minutes: s[1] } : { text: s };
 
 /* ---------- Home ---------- */
@@ -107,10 +108,11 @@ function drawPick() {
       <div class="actions"><a class="btn solid" href="#/${r.id}">Cook this</a>
       ${only ? "" : `<button class="btn line" data-act="again">Something else</button>`}</div></div></div>`;
 }
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); // so "sauteed" finds "Sautéed"
 function drawList() {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = plain(query).split(/\s+/).filter(Boolean);
   const found = RECIPES.filter(matches).filter(r => {
-    const hay = [r.title, r.summary, ...r.tags, ...r.ingredients.map(i => i[2])].join(" ").toLowerCase();
+    const hay = plain([r.title, r.summary, ...r.tags, ...r.ingredients.map(i => i[2])].join(" "));
     return words.every(w => hay.includes(w));
   });
   document.getElementById("list").innerHTML = found.length
@@ -144,6 +146,7 @@ function recipe(r) {
         <ol class="steps">${r.steps.map(s => `<li>${esc(stepOf(s).text)}</li>`).join("")}</ol>
         ${r.tip ? `<aside class="tip"><h3>Good to know</h3><p>${esc(r.tip)}</p></aside>` : ""}
         ${r.trivia ? `<aside class="tip"><h3>Trivia</h3><p>${esc(r.trivia)}</p></aside>` : ""}
+        ${r.pairs ? `<section class="pairs" aria-labelledby="pairs-title"><h2 id="pairs-title">Goes well with</h2>${buttons(r.pairs)}</section>` : ""}
         ${video(r.source)}
       </section>
     </main>
@@ -189,7 +192,7 @@ function lesson(l) {
         ${l.choices ? `<section aria-labelledby="choices-title"><h2 id="choices-title">${esc(l.choicesTitle)}</h2>${points(l.choices)}</section>` : ""}
         ${l.tip ? `<aside class="tip"><h3>Good to know</h3><p>${esc(l.tip)}</p></aside>` : ""}
         ${practice.length ? `<section aria-labelledby="practice-title"><h2 id="practice-title">Use it in</h2>
-          <ul class="practice">${practice.map(r => `<li><a class="btn line" href="#/${r.id}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : ""}
+          ${buttons(l.practice)}</section>` : ""}
         ${video(l.source)}
       </div>
     </main>`;

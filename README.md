@@ -19,6 +19,7 @@ Open `recipes.js`, copy one of the recipe blocks, change it, and commit. This wo
 | `steps` | `"text"`, or `["text", 5]` to add a 5-minute timer |
 | `tip` | Optional note under the method |
 | `trivia` | Optional fun fact, shown below the tip |
+| `pairs` | Optional list of recipe `id`s that go well with it |
 | `source` | Optional video you learned it from: `{ title: "...", by: "...", url: "..." }` |
 
 Amounts scale with servings, so avoid repeating exact amounts inside the steps or notes.

@@ -25,6 +25,7 @@ const ART = (() => {
     <circle cx="200" cy="200" r="150" fill="#dfe6e2"/>${inner}`;
   const ring = `<circle r="8" fill="none" stroke="#4f9a3d" stroke-width="5"/><circle r="4" fill="#d9efb4"/>`;
 
+  const mushroom = `<path d="M-25 2C-25-19-12-27 0-27S25-19 25 2C25 9 15 8 9 5L8 20Q0 27-8 20L-9 5C-15 8-25 9-25 2Z" fill="#8a5a36"/><path d="M-17-1C-16-13-8-19 0-19S16-13 17-1Q9-4 4 0L4 17Q0 20-4 17L-4 0Q-9-4-17-1Z" fill="#e3c39a"/><path d="M-14-1Q-7-8-3-2M14-1Q7-8 3-2" fill="none" stroke="#6b4022" stroke-width="3"/>`;
   // A tangle of pasta.
   function nest(r, colors, edge = "#c99f58") {
     let out = "";
@@ -75,10 +76,9 @@ const ART = (() => {
   function mushroomPasta() {
     const r = rng(5);
     const strands = nest(r, ["#fbe9bf", "#f6dca2", "#fff3d6"]);
-    const slice = `<path d="M-25 2C-25-19-12-27 0-27S25-19 25 2C25 9 15 8 9 5L8 20Q0 27-8 20L-9 5C-15 8-25 9-25 2Z" fill="#8a5a36"/><path d="M-17-1C-16-13-8-19 0-19S16-13 17-1Q9-4 4 0L4 17Q0 20-4 17L-4 0Q-9-4-17-1Z" fill="#e3c39a"/><path d="M-14-1Q-7-8-3-2M14-1Q7-8 3-2" fill="none" stroke="#6b4022" stroke-width="3"/>`;
     const spots = [[128, 140], [196, 112], [268, 146], [290, 214], [246, 272], [172, 288], [112, 232], [186, 196], [232, 208]];
     return enamel(`<circle cx="200" cy="200" r="150" fill="#eef0ea"/><circle cx="200" cy="200" r="122" fill="#ecd29a"/>${strands}` +
-      spots.map(([x, y]) => at(x, y, Math.round(r() * 360), slice)).join("") +
+      spots.map(([x, y]) => at(x, y, Math.round(r() * 360), mushroom)).join("") +
       scatter(r, 30, 118, (x, y, a) => at(x, y, a, `<path d="M0-8Q7-4 3 1Q8 6 0 8Q-8 6-3 1Q-7-4 0-8Z" fill="${pick(r, ["#3f8a3a", "#62a94e"])}"/>`)) +
       scatter(r, 45, 126, (x, y) => `<circle cx="${x}" cy="${y}" r="2" fill="#3a2a20"/>`));
   }
@@ -306,6 +306,23 @@ const ART = (() => {
       scatter(r, 18, 112, (x, y, a) => at(x, y, a, `<rect x="-14" y="-2.5" width="28" height="5" rx="2" fill="#f6d77a" stroke="#c79a35"/>`)));
   }
 
+  function mushrooms() {
+    const r = rng(131);
+    const spots = [[138, 136], [196, 112], [256, 130], [298, 176], [296, 236], [252, 280], [192, 296], [134, 270], [104, 216], [108, 168], [166, 176], [224, 172], [250, 218], [204, 236], [152, 226]];
+    return plate(`<circle cx="200" cy="202" r="126" fill="#d9a552" opacity=".75"/>` +
+      spots.map(([x, y]) => at(x, y, Math.round(r() * 360), `<g transform="scale(1.12)">${mushroom}</g>`)).join("") +
+      scatter(r, 26, 118, (x, y, a) => at(x, y, a, `<path d="M-5-4L4-5L6 3L-3 5Z" fill="${pick(r, ["#fff0c4", "#e8b04e"])}" stroke="#b87c28"/>`)) +
+      parsley(r, 40, 120) + pepper(r, 34, 124, 2.2));
+  }
+
+  function sesameCabbage() {
+    const r = rng(137);
+    const shred = scatter(r, 260, 112, (x, y, a) => at(x, y, a, `<path d="M-26 0Q-4-13 26 3" fill="none" stroke="${pick(r, ["#dcecb0", "#c3dd86", "#f2f8dc", "#e9f4c8"])}" stroke-width="5" stroke-linecap="round"/>`));
+    const drizzle = `M112 176Q150 130 178 176T240 170T296 176M108 222Q146 178 180 222T244 216T300 222M136 264Q168 226 200 264T266 256`;
+    return plate(`<circle cx="200" cy="200" r="122" fill="#a9c96b"/>${shred}<path d="${drizzle}" fill="none" stroke="#b98a4a" stroke-width="17" stroke-linecap="round"/><path d="${drizzle}" fill="none" stroke="#e3bd84" stroke-width="12" stroke-linecap="round"/>` +
+      scatter(r, 85, 112, (x, y, a) => at(x, y, a, `<ellipse rx="5" ry="3" fill="${pick(r, ["#fff6da", "#f6dfa8"])}" stroke="#c39a55" stroke-width=".8"/>`)));
+  }
+
   // For the lessons.
   function garlicNoodles() {
     const r = rng(127);
@@ -331,7 +348,7 @@ const ART = (() => {
   }
 
   const arts = { friedRice, eggSoup, mushroomPasta, sukiyaki, sinigang, butoButo, sisig, mangoFloat, sansrival, bolognese, carbonara, aglioOlio, oyakodon, gyudon,
-    teriyaki, tonkatsu, porkAdobo, chickenAdobo, bolaBola, bistek, tinola, garlicNoodles, velveting, bowl };
+    teriyaki, tonkatsu, porkAdobo, chickenAdobo, bolaBola, bistek, tinola, mushrooms, sesameCabbage, garlicNoodles, velveting, bowl };
   const cache = {};
   return name => {
     const key = Object.hasOwn(arts, name || "") ? name : "bowl";
