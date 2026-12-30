@@ -53,6 +53,9 @@ function lastCooked(r) {
   return days <= 0 ? "Cooked today" : days === 1 ? "Cooked yesterday" : `Cooked ${days} days ago`;
 }
 const duration = m => [m >= 60 && `${Math.floor(m / 60)} hr`, m % 60 && `${m % 60} min`].filter(Boolean).join(" ");
+const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+const video = s => s ? `<section class="video" aria-labelledby="source-title"><h2 id="source-title">Watch the video</h2>
+  <p class="source">${link(s.url, s.title)}<br>${esc(s.by)}${s.recipe ? `<br>${link(s.recipe[1], s.recipe[0])}` : ""}</p></section>` : "";
 const stepOf = s => Array.isArray(s) ? { text: s[0], minutes: s[1] } : { text: s };
 
 /* ---------- Home ---------- */
@@ -141,6 +144,7 @@ function recipe(r) {
         <ol class="steps">${r.steps.map(s => `<li>${esc(stepOf(s).text)}</li>`).join("")}</ol>
         ${r.tip ? `<aside class="tip"><h3>Good to know</h3><p>${esc(r.tip)}</p></aside>` : ""}
         ${r.trivia ? `<aside class="tip"><h3>Trivia</h3><p>${esc(r.trivia)}</p></aside>` : ""}
+        ${video(r.source)}
       </section>
     </main>
     <div class="bar"><a class="btn go" href="#/${r.id}/cook">${p.step ? `Continue at step ${p.step + 1}` : "Start cooking"}</a></div>`;
@@ -166,8 +170,7 @@ function learn() {
 }
 function lesson(l) {
   const points = list => `<dl class="points">${list.map(([name, text]) => `<div><dt>${esc(name)}</dt><dd>${esc(text)}</dd></div>`).join("")}</dl>`;
-  const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
-  const practice = (l.practice || []).map(byId).filter(Boolean), s = l.source;
+  const practice = (l.practice || []).map(byId).filter(Boolean);
   document.title = `${l.title} · Learn to cook`;
   app.className = "recipe";
   app.innerHTML = `
@@ -187,8 +190,7 @@ function lesson(l) {
         ${l.tip ? `<aside class="tip"><h3>Good to know</h3><p>${esc(l.tip)}</p></aside>` : ""}
         ${practice.length ? `<section aria-labelledby="practice-title"><h2 id="practice-title">Use it in</h2>
           <ul class="practice">${practice.map(r => `<li><a class="btn line" href="#/${r.id}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : ""}
-        ${s ? `<section aria-labelledby="source-title"><h2 id="source-title">Watch the video</h2>
-          <p class="source">${link(s.url, s.title)}<br>${esc(s.by)}${s.recipe ? `<br>${link(s.recipe[1], s.recipe[0])}` : ""}</p></section>` : ""}
+        ${video(l.source)}
       </div>
     </main>`;
 }
