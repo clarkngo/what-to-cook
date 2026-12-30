@@ -140,6 +140,7 @@ function recipe(r) {
       <section aria-labelledby="steps-title"><h2 id="steps-title">Method</h2>
         <ol class="steps">${r.steps.map(s => `<li>${esc(stepOf(s).text)}</li>`).join("")}</ol>
         ${r.tip ? `<aside class="tip"><h3>Good to know</h3><p>${esc(r.tip)}</p></aside>` : ""}
+        ${r.trivia ? `<aside class="tip"><h3>Trivia</h3><p>${esc(r.trivia)}</p></aside>` : ""}
       </section>
     </main>
     <div class="bar"><a class="btn go" href="#/${r.id}/cook">${p.step ? `Continue at step ${p.step + 1}` : "Start cooking"}</a></div>`;
