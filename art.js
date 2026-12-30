@@ -323,6 +323,14 @@ const ART = (() => {
       scatter(r, 85, 112, (x, y, a) => at(x, y, a, `<ellipse rx="5" ry="3" fill="${pick(r, ["#fff6da", "#f6dfa8"])}" stroke="#c39a55" stroke-width=".8"/>`)));
   }
 
+  function greenBeans() {
+    const r = rng(139);
+    const bean = c => `<path d="M-46 4Q0-12 46 2" fill="none" stroke="#2f6428" stroke-width="15" stroke-linecap="round"/><path d="M-46 4Q0-12 46 2" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/><path d="M-34-1Q-14-7 4-6" fill="none" stroke="#a9d47c" stroke-width="3" stroke-linecap="round"/><path d="M14-4l5 4M24-2l4 4M-24 3l5 3" stroke="#6b5a26" stroke-width="2.5" stroke-linecap="round"/>`;
+    let pile = "";
+    for (let i = 0; i < 46; i++) pile += at((200 + (r() - .5) * 128).toFixed(1), (200 + (r() - .5) * 150).toFixed(1), Math.round(-28 + r() * 56), bean(pick(r, ["#5c9e3e", "#4c8b36", "#6bad48"])));
+    return plate(pile + scatter(r, 46, 92, (x, y, a) => at(x, y, a, `<path d="M-5-4L4-5L6 3L-3 5Z" fill="${pick(r, ["#fff0c4", "#f0cf83", "#e0b25a"])}" stroke="#b98a3c" stroke-width=".8"/>`)));
+  }
+
   // For the lessons.
   function garlicNoodles() {
     const r = rng(127);
@@ -348,7 +356,7 @@ const ART = (() => {
   }
 
   const arts = { friedRice, eggSoup, mushroomPasta, sukiyaki, sinigang, butoButo, sisig, mangoFloat, sansrival, bolognese, carbonara, aglioOlio, oyakodon, gyudon,
-    teriyaki, tonkatsu, porkAdobo, chickenAdobo, bolaBola, bistek, tinola, mushrooms, sesameCabbage, garlicNoodles, velveting, bowl };
+    teriyaki, tonkatsu, porkAdobo, chickenAdobo, bolaBola, bistek, tinola, mushrooms, sesameCabbage, greenBeans, garlicNoodles, velveting, bowl };
   const cache = {};
   return name => {
     const key = Object.hasOwn(arts, name || "") ? name : "bowl";
