@@ -18,7 +18,7 @@ const progress = r => session.recipes[r.id] ||= { serves: r.serves, have: [], st
 
 /* ---------- Amounts ---------- */
 const FRACTIONS = [[0, ""], [1 / 8, "⅛"], [1 / 4, "¼"], [1 / 3, "⅓"], [1 / 2, "½"], [2 / 3, "⅔"], [3 / 4, "¾"], [1, ""]];
-const WORD_UNITS = ["cup", "clove", "slice", "pack", "can", "stalk", "handful"];
+const WORD_UNITS = ["cup", "clove", "slice", "pack", "can", "stalk", "handful", "pinch", "bunch", "stick"];
 function number(n) {
   if (n >= 20) return String(n >= 100 ? Math.round(n / 5) * 5 : Math.round(n));
   let whole = Math.floor(n);
@@ -30,7 +30,7 @@ function number(n) {
 function ingredient([amount, unit, name, note], scale) {
   const n = amount == null ? null : amount * scale;
   const [one, many = one] = name.split("|");
-  const u = n > 1 && WORD_UNITS.includes(unit) ? unit + "s" : unit;
+  const u = n > 1 && WORD_UNITS.includes(unit) ? unit + (unit.endsWith("ch") ? "es" : "s") : unit;
   return { qty: n == null ? "" : `${number(n)}${u ? " " + u : ""}`, name: n != null && n <= 1 ? one : many, note };
 }
 function ingredientList(r) {
@@ -52,11 +52,14 @@ function lastCooked(r) {
   const days = Math.round((midnight(Date.now()) - midnight(cooked[r.id])) / 864e5);
   return days <= 0 ? "Cooked today" : days === 1 ? "Cooked yesterday" : `Cooked ${days} days ago`;
 }
+const duration = m => [m >= 60 && `${Math.floor(m / 60)} hr`, m % 60 && `${m % 60} min`].filter(Boolean).join(" ");
 const stepOf = s => Array.isArray(s) ? { text: s[0], minutes: s[1] } : { text: s };
 
 /* ---------- Home ---------- */
 const QUICK = "20 min or less";
-const filters = ["Anything", QUICK, ...new Set(RECIPES.flatMap(r => r.tags))];
+const tags = new Set(RECIPES.flatMap(r => r.tags));
+const CUISINES = ["Filipino", "Italian", "Chinese", "Japanese"].filter(c => tags.has(c)); // shown first
+const filters = [...new Set(["Anything", ...CUISINES, QUICK, ...tags])];
 const matches = r => session.filter === "Anything" || (session.filter === QUICK ? r.minutes <= 20 : r.tags.includes(session.filter));
 let picked = null;
 let query = "";
@@ -77,7 +80,7 @@ function home() {
   if (!picked || !matches(picked)) picked = choose();
   app.className = "home";
   app.innerHTML = `
-    <header class="top"><h1 tabindex="-1">What to cook</h1>
+    <header class="top"><div class="top-row"><h1 tabindex="-1">What to cook</h1><a class="btn line" href="#/learn" aria-label="Learn to cook">Learn</a></div>
       <div class="chips" role="group" aria-label="I feel like">${filters.map(f =>
         `<button class="chip" data-filter="${esc(f)}" aria-pressed="${f === session.filter}">${esc(f)}</button>`).join("")}</div>
     </header>
@@ -97,7 +100,7 @@ function drawPick() {
   document.getElementById("pick").innerHTML = `<div class="pick ${r.color}">
     <div class="pick-art">${dish(r)}</div>
     <div class="pick-text"><h2>${esc(r.title)}</h2><p>${esc(r.summary)}</p>
-      <p class="meta">${r.minutes} min${lastCooked(r) ? ` · ${lastCooked(r)}` : ""}</p>
+      <p class="meta">${duration(r.minutes)}${lastCooked(r) ? ` · ${lastCooked(r)}` : ""}</p>
       <div class="actions"><a class="btn solid" href="#/${r.id}">Cook this</a>
       ${only ? "" : `<button class="btn line" data-act="again">Something else</button>`}</div></div></div>`;
 }
@@ -109,7 +112,7 @@ function drawList() {
   });
   document.getElementById("list").innerHTML = found.length
     ? `<ul class="grid">${found.map(r => `<li><a class="card ${r.color}" href="#/${r.id}">${dish(r)}
-        <h3>${esc(r.title)}</h3><p class="meta">${r.minutes} min</p></a></li>`).join("")}</ul>`
+        <h3>${esc(r.title)}</h3><p class="meta">${duration(r.minutes)}</p></a></li>`).join("")}</ul>`
     : `<div class="empty"><p>Nothing matches${query ? ` “${esc(query)}”` : ""}${session.filter !== "Anything" ? ` in ${esc(session.filter)}` : ""}.</p>
         <button class="btn line" data-act="clear">Show all recipes</button></div>`;
 }
@@ -123,7 +126,7 @@ function recipe(r) {
     <header class="hero ${r.color}"><div class="hero-in">
       <a class="back" href="#/">All recipes</a>
       <div class="hero-text"><h1 tabindex="-1">${esc(r.title)}</h1><p>${esc(r.summary)}</p>
-        <p class="meta">${r.minutes} min · ${r.tags.map(esc).join(", ")}${lastCooked(r) ? ` · ${lastCooked(r)}` : ""}</p></div>
+        <p class="meta">${duration(r.minutes)} · ${r.tags.map(esc).join(", ")}${lastCooked(r) ? ` · ${lastCooked(r)}` : ""}</p></div>
       ${dish(r)}</div></header>
     <main class="cols">
       <section class="ing-col" aria-labelledby="ing-title">
@@ -148,6 +151,45 @@ function drawIngredients(r) {
   document.getElementById("serves").textContent = `${p.serves} serving${p.serves === 1 ? "" : "s"}`;
   document.querySelector('[data-serves="-1"]').disabled = p.serves <= 1;
   document.querySelector('[data-serves="1"]').disabled = p.serves >= 12;
+}
+
+/* ---------- Learn ---------- */
+function learn() {
+  document.title = "Learn to cook";
+  app.className = "home";
+  app.innerHTML = `
+    <header class="top"><a class="back" href="#/">What to cook</a>
+      <h1 tabindex="-1">Learn to cook</h1><p>Techniques worth knowing, and why they work.</p></header>
+    <main class="all"><ul class="grid lessons">${LESSONS.map(l => `<li><a class="card ${l.color}" href="#/learn/${l.id}">${dish(l)}
+      <h2>${esc(l.title)}</h2><p>${esc(l.summary)}</p></a></li>`).join("")}</ul></main>`;
+}
+function lesson(l) {
+  const points = list => `<dl class="points">${list.map(([name, text]) => `<div><dt>${esc(name)}</dt><dd>${esc(text)}</dd></div>`).join("")}</dl>`;
+  const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+  const practice = (l.practice || []).map(byId).filter(Boolean), s = l.source;
+  document.title = `${l.title} · Learn to cook`;
+  app.className = "recipe";
+  app.innerHTML = `
+    <header class="hero ${l.color}"><div class="hero-in">
+      <a class="back" href="#/learn">All lessons</a>
+      <div class="hero-text"><h1 tabindex="-1">${esc(l.title)}</h1><p>${esc(l.summary)}</p>
+        <p class="meta">About ${duration(l.minutes)} to practice</p></div>
+      ${dish(l)}</div></header>
+    <main class="cols lesson">
+      <section class="ing-col" aria-labelledby="need-title"><h2 id="need-title">${esc(l.needTitle)}</h2>
+        <ul class="ingredients plain">${l.need.map(i => { const x = ingredient(i, 1); return `<li><b>${esc(x.qty)}</b> ${esc(x.name)}${x.note ? `<small>${esc(x.note)}</small>` : ""}</li>`; }).join("")}</ul></section>
+      <div>
+        <section aria-labelledby="how-title"><h2 id="how-title">How to do it</h2>
+          <ol class="steps">${l.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol></section>
+        <section aria-labelledby="why-title"><h2 id="why-title">Why it works</h2>${points(l.why)}</section>
+        ${l.choices ? `<section aria-labelledby="choices-title"><h2 id="choices-title">${esc(l.choicesTitle)}</h2>${points(l.choices)}</section>` : ""}
+        ${l.tip ? `<aside class="tip"><h3>Good to know</h3><p>${esc(l.tip)}</p></aside>` : ""}
+        ${practice.length ? `<section aria-labelledby="practice-title"><h2 id="practice-title">Use it in</h2>
+          <ul class="practice">${practice.map(r => `<li><a class="btn line" href="#/${r.id}">${esc(r.title)}</a></li>`).join("")}</ul></section>` : ""}
+        ${s ? `<section aria-labelledby="source-title"><h2 id="source-title">Watch the video</h2>
+          <p class="source">${link(s.url, s.title)}<br>${esc(s.by)}${s.recipe ? `<br>${link(s.recipe[1], s.recipe[0])}` : ""}</p></section>` : ""}
+      </div>
+    </main>`;
 }
 
 /* ---------- Cook mode: one step at a time ---------- */
@@ -246,20 +288,21 @@ setInterval(tick, 250);
 function route() {
   const [, id, mode] = location.hash.split("/");
   const r = byId(id);
-  return { r, cooking: !!r && mode === "cook" };
+  const learning = id === "learn";
+  return { r, cooking: !!r && mode === "cook", learning, l: learning && LESSONS.find(x => x.id === mode), home: !r && !learning };
 }
 const focusTitle = () => app.querySelector("h1")?.focus({ preventScroll: true });
 function render() {
-  const { r, cooking } = route();
-  if (cooking) cook(r); else if (r) recipe(r); else home();
+  const { r, cooking, learning, l } = route();
+  if (cooking) cook(r); else if (r) recipe(r); else if (l) lesson(l); else if (learning) learn(); else home();
   updateWakeLock();
 }
 let homeScroll = 0;
-let wasHome = !route().r;
-window.addEventListener("scroll", () => { if (wasHome && !route().r) homeScroll = scrollY; }, { passive: true });
+let wasHome = route().home;
+window.addEventListener("scroll", () => { if (wasHome && route().home) homeScroll = scrollY; }, { passive: true });
 window.addEventListener("hashchange", () => {
   render();
-  wasHome = !route().r;
+  wasHome = route().home;
   scrollTo(0, wasHome ? homeScroll : 0);
   focusTitle();
 });
@@ -273,8 +316,9 @@ document.addEventListener("click", async e => {
   if (d.filter) {
     session.filter = d.filter; keep();
     app.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
-    if (!matches(picked)) picked = choose();
+    picked = choose(); // a fresh random dish on every tap, even on the same filter
     drawPick(); drawList();
+    live.textContent = picked.title;
   } else if (d.serves) {
     const p = progress(r);
     p.serves = Math.min(12, Math.max(1, p.serves + Number(d.serves))); keep();
