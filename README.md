@@ -11,7 +11,7 @@ Open `recipes.js`, copy one of the recipe blocks, change it, and commit. This wo
 | `id` | Used in the link. Lowercase words with dashes, and unique |
 | `title`, `summary` | Name and one-line description |
 | `minutes`, `serves` | Total time, and the servings the amounts are written for |
-| `tags` | Each new tag becomes a button on the home page that picks a random dish with that tag. Start with the cuisine: `Filipino`, `Italian`, `Chinese` or `Japanese` |
+| `tags` | Each new tag becomes a button on the home page that picks a random dish with that tag. Start with the cuisine: `Filipino`, `Italian`, `Chinese` or `Japanese`. Use `Want to try` until you have cooked it |
 | `color` | `jade`, `yolk`, `plum`, `chili`, `sea` or `lime` |
 | `photo` | Optional. Put a square picture in `photos/` and write `"photos/name.jpg"` |
 | `art` | Optional drawing from `art.js`. With no `art` or `photo`, a plain bowl is shown |

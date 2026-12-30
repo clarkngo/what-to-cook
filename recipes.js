@@ -760,6 +760,38 @@ const RECIPES = [
     ],
     tip: "The dressing keeps for about 3 days in the fridge. Dress the cabbage just before eating so it stays crisp.",
     pairs: ["tonkatsu"]
+  },
+  {
+    id: "garlic-green-beans",
+    title: "Din Tai Fung-style garlic green beans",
+    summary: "Blistered green beans with two kinds of garlic and savory bits of preserved mustard stem.",
+    minutes: 45,
+    serves: 2,
+    tags: ["Chinese", "Side", "Meatless", "Want to try"],
+    color: "yolk",
+    art: "greenBeans",
+    ingredients: [
+      [12, "oz", "green beans", "trimmed, cut in 3-inch pieces and dried very well"],
+      [1.5, "cup", "neutral oil", "for the garlic oil; you will have extra"],
+      [8, "clove", "garlic", "finely minced, for the garlic oil"],
+      [3, "cup", "neutral oil", "for frying"],
+      [0.25, "tsp", "fresh garlic", "finely minced, for the stir-fry"],
+      [1, "tsp", "zha cai", "preserved mustard stem, finely minced"],
+      [1, "tbsp", "michiu (Taiwanese rice wine)", "or Shaoxing wine or dry sherry"],
+      [1, "tsp", "mushroom bouillon powder", "such as Totole"],
+      [0.25, "tsp", "table salt"]
+    ],
+    steps: [
+      ["Make the garlic oil. Put the oil and minced garlic in a cold pot over medium-low heat. Cook gently, stirring now and then, until the garlic is pale gold.", 12],
+      "Strain the oil right away, just before the garlic looks done, because it keeps cooking in the hot oil. Save the crispy garlic for rice or noodles.",
+      "Heat the frying oil to 375°F in a deep pot or wok, filled no more than halfway. Check that the beans are completely dry, since water makes hot oil spit.",
+      "Fry the beans in small batches for 45 to 60 seconds, until blistered and wrinkled. Drain them on a wire rack, not paper towels.",
+      "Heat a clean wok over medium until it lightly smokes. Swirl in a tablespoon or two of the garlic oil.",
+      "Add the fresh garlic and zha cai and stir for 10 to 15 seconds, until fragrant. Add the michiu and let it sizzle away.",
+      "Add the beans, mushroom bouillon and salt. Turn the heat to high and toss for 20 to 30 seconds, until every bean is coated. Serve right away."
+    ],
+    tip: "Keep leftover garlic oil in the fridge and use it within 4 days, or freeze it. Never store it at room temperature, because garlic in oil can cause botulism.",
+    source: { title: "Din Tai Fung Green Beans with Only 6 Ingredients", by: "Jason Farmer", url: "https://www.youtube.com/watch?v=PvOUNDgbACk", recipe: ["Printable recipe", "https://jasonfarmer.com/go/green-beans"] }
   }
 ];
 
