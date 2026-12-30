@@ -11,7 +11,7 @@ const RECIPES = [
   {
     id: "chinese-fried-rice",
     title: "Chinese fried rice",
-    summary: "Day-old rice, soft egg and whatever is in the fridge, done in one hot pan.",
+    summary: "Sweet Chinese sausage, veggies and rice coated in savory egg. No soy sauce needed.",
     minutes: 20,
     serves: 2,
     tags: ["Chinese", "Rice"],
@@ -19,27 +19,26 @@ const RECIPES = [
     art: "friedRice",
     ingredients: [
       [3, "cup", "cooked jasmine rice", "cold, ideally from yesterday"],
-      [2, "", "egg|eggs", "beaten"],
-      [0.5, "cup", "diced ham, char siu or lap cheong"],
+      [2, "", "Chinese-style sausage|Chinese-style sausages", "Kam Yen Jan, thinly sliced; or use diced ham or Spam"],
+      [0.5, "", "onion|onions", "diced"],
       [0.5, "cup", "frozen peas and carrots"],
-      [3, "", "green onion|green onions", "sliced, whites and greens apart"],
-      [2, "clove", "garlic", "minced"],
+      [2, "", "egg|eggs"],
+      [1, "tsp", "chicken bouillon powder", "beaten into the eggs"],
       [2, "tbsp", "neutral oil"],
-      [1.5, "tbsp", "light soy sauce"],
-      [1, "tsp", "toasted sesame oil"],
-      [0.25, "tsp", "white pepper"],
-      [null, "", "salt"]
+      [0.25, "tsp", "MSG (Ajinomoto)", "or skip it"],
+      [null, "", "salt"],
+      [2, "", "scallion|scallions", "sliced, to garnish"]
     ],
     steps: [
-      "Break up the cold rice with damp hands until there are no clumps left. Have everything chopped and next to the stove, because the cooking goes fast.",
-      "Heat a wok or your largest pan over high heat. Add half the oil, then the eggs. Scramble until just set but still soft, and scoop them out.",
-      "Add the rest of the oil. Fry the green onion whites, garlic and ham until fragrant and lightly browned.",
-      ["Add the peas and carrots and toss until hot through.", 1],
-      ["Add the rice. Press it against the pan, leave it a few seconds, then toss. Repeat until the grains are steaming hot and starting to jump.", 4],
-      "Pour the soy sauce around the edge of the pan so it sizzles, then toss until the rice is evenly colored.",
-      "Return the egg. Add the sesame oil, white pepper and green onion tops. Toss, taste for salt, and serve."
+      "Prep everything first, because the cooking goes fast. Slice the sausage, dice the onion, slice the scallions and break up the cold rice. Beat the eggs with the chicken bouillon powder.",
+      ["Heat a wok or large pan over medium-high with a little of the oil. Sauté the onion, sausage and frozen veggies until the onion is soft and the sausage is cooked through. Set it all aside.", 5],
+      "Add the rest of the oil to the pan and pour in the beaten eggs. Stir while they go from runny to almost dry.",
+      ["While the eggs are still a little wet, add the rice. Toss and press out any clumps until the egg coats the grains and the rice is steaming hot.", 4],
+      "Add back the onion, sausage and veggies and toss to mix.",
+      "Season with the MSG and salt to taste. Go easy on the salt, since the sausage and bouillon are already salty.",
+      "Garnish with the scallions and serve."
     ],
-    tip: "No day-old rice? Spread fresh rice on a tray and chill it uncovered for 30 minutes so it dries out."
+    tip: "MSG’s bad reputation has been debunked: controlled studies have not found consistent ill effects from normal amounts, and the FDA considers it safe. The same glutamate is naturally in tomatoes, mushrooms, parmesan and many other foods."
   },
   {
     id: "egg-flower-soup",
