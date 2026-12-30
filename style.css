@@ -96,6 +96,7 @@ button, a, label { -webkit-tap-highlight-color: transparent; touch-action: manip
 .steps li { counter-increment: s; display: grid; grid-template-columns: 2.25rem 1fr; padding-block: .85rem; max-width: 40rem; }
 .steps li::before { content: counter(s); font: 800 1.5rem/1.1 var(--display); }
 .tip { margin-top: 1.25rem; padding: 1.1rem 1.25rem; border-radius: 1.25rem; background: var(--surface); max-width: 40rem; }
+.tip p + p { margin-top: .7rem; }
 .tip h3 { font-size: 1.15rem; margin-bottom: .35rem; }
 .bar { position: fixed; inset: auto 0 0; padding: .75rem var(--pad) calc(.75rem + env(safe-area-inset-bottom)); display: grid; pointer-events: none;
   background: linear-gradient(transparent, var(--bg) 45%); }

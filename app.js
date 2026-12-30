@@ -144,8 +144,9 @@ function recipe(r) {
       </section>
       <section aria-labelledby="steps-title"><h2 id="steps-title">Method</h2>
         <ol class="steps">${r.steps.map(s => `<li>${esc(stepOf(s).text)}</li>`).join("")}</ol>
+        ${r.chef ? `<aside class="tip"><h3>Chef’s note</h3><p>${esc(r.chef)}</p></aside>` : ""}
         ${r.tip ? `<aside class="tip"><h3>Good to know</h3><p>${esc(r.tip)}</p></aside>` : ""}
-        ${r.trivia ? `<aside class="tip"><h3>Trivia</h3><p>${esc(r.trivia)}</p></aside>` : ""}
+        ${r.trivia ? `<aside class="tip"><h3>Trivia</h3>${[].concat(r.trivia).map(t => `<p>${esc(t)}</p>`).join("")}</aside>` : ""}
         ${r.pairs ? `<section class="pairs" aria-labelledby="pairs-title"><h2 id="pairs-title">Goes well with</h2>${buttons(r.pairs)}</section>` : ""}
         ${video(r.source)}
       </section>

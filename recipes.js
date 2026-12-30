@@ -24,7 +24,7 @@ const RECIPES = [
       [0.5, "cup", "frozen peas and carrots"],
       [2, "", "egg|eggs"],
       [1, "tsp", "chicken bouillon powder", "beaten into the eggs"],
-      [2, "tbsp", "neutral oil"],
+      [3, "tbsp", "neutral oil", "don’t skimp, it coats the rice"],
       [0.25, "tsp", "MSG (Ajinomoto)", "or skip it"],
       [null, "", "salt"],
       [2, "", "scallion|scallions", "sliced, to garnish"]
@@ -38,8 +38,13 @@ const RECIPES = [
       "Season with the MSG and salt to taste. Go easy on the salt, since the sausage and bouillon are already salty.",
       "Garnish with the scallions and serve."
     ],
+    chef: "The real trick is the oil. Use more than you think you need, and add the rice while the egg is still runny, so the oil and egg coat every grain together.",
     tip: "MSG’s bad reputation has been debunked: controlled studies have not found consistent ill effects from normal amounts, and the FDA considers it safe. The same glutamate is naturally in tomatoes, mushrooms, parmesan and many other foods.",
-    trivia: "Why is everything diced? Small, even pieces cook fast in a hot pan, mix evenly with the rice, and give you a bit of everything in each bite. Cooking for yourself? You don’t have to dice it all. Slice the sausage or leave the onion chunky if you like, and just give bigger pieces a little more time."
+    trivia: [
+      "Careful cutting is older than fried rice. The Analects say Confucius would not eat food that was not cut properly. Small pieces cook fast over a hot fire, which is often said to have saved scarce fuel, and they are easy to pick up with chopsticks.",
+      "One knife did it all: the caidao. People call it a cleaver, but it is a thin, wide chef’s knife, not one for bones. It slices, dices, flattens garlic, and scoops everything up to carry it to the wok.",
+      "Fried rice itself goes back to at least the Sui dynasty (589–618), and is believed to have started as a way to use up leftovers. So chop up whatever you have. At home, you don’t have to dice it all."
+    ]
   },
   {
     id: "egg-flower-soup",
