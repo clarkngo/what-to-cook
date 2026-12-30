@@ -509,7 +509,7 @@ const RECIPES = [
     ingredients: [
       [4, "", "boneless pork loin chop|boneless pork loin chops", "about ¾ inch thick"],
       [0.5, "cup", "all-purpose flour"],
-      [2, "", "egg|eggs", "beaten"],
+      [2, "", "egg|eggs", "beaten, for the egg wash"],
       [2, "cup", "panko breadcrumbs"],
       [3, "cup", "neutral oil", "for frying"],
       [4, "cup", "green cabbage", "very finely shredded"],
@@ -518,15 +518,17 @@ const RECIPES = [
       [null, "", "lemon wedges and steamed rice, to serve"]
     ],
     steps: [
-      "Soak the shredded cabbage in ice water while you cook, so it turns crisp.",
-      "Snip the fat along the edge of each chop so it stays flat. Pound the chops lightly to an even thickness, then season both sides.",
-      "Coat each chop in flour, then egg, then panko. Press the crumbs on gently without crushing them.",
-      "Heat the oil in a deep, heavy pan to 340°F. It should come no more than halfway up the sides.",
+      "Tenderize the pork on both sides with a meat hammer until it is an even thickness. Snip the fat along the edge so the chops stay flat.",
+      "Season both sides with salt and pepper.",
+      "Set up three shallow dishes: flour, egg wash and panko.",
+      "Press the meat into the flour and shake off the extra. Dip it in the egg wash and let it drip. Then lay it in the panko and press gently so the crumbs stick.",
+      "Heat the oil in a deep, heavy pan to 340°F. It should come no more than halfway up the sides. Meanwhile, soak the cabbage in ice water so it turns crisp.",
       ["Fry one or two chops at a time, turning halfway, until deep golden and 145°F in the middle.", 6],
       ["Drain the chops standing on a rack, so the bottoms stay crisp, and rest them before cutting.", 3],
       "Drain the cabbage well. Slice the pork into strips and serve with the cabbage, sauce, lemon and rice."
     ],
-    tip: "No tonkatsu sauce? Mix 4 parts ketchup with 2 parts Worcestershire, 1 part soy sauce and 1 part sugar."
+    tip: "No tonkatsu sauce? Mix 4 parts ketchup with 2 parts Worcestershire, 1 part soy sauce and 1 part sugar.",
+    source: { title: "The Best Tonkatsu You’ll Ever Make (Restaurant-Quality)", by: "Chef Taka Sakaeda, Epicurious 101", url: "https://www.youtube.com/watch?v=AtgqMOi2Ze4" }
   },
   {
     id: "pork-adobo",
