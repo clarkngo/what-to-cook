@@ -18,6 +18,7 @@ Open `recipes.js`, copy one of the recipe blocks, change it, and commit. This wo
 | `ingredients` | `[amount, "unit", "name", "optional note"]`. Use `null` for "to taste" |
 | `steps` | `"text"`, or `["text", 5]` to add a 5-minute timer |
 | `tip` | Optional note under the method |
+| `trivia` | Optional fun fact, shown below the tip |
 
 Amounts scale with servings, so avoid repeating exact amounts inside the steps or notes.
 

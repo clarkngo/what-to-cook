@@ -38,7 +38,8 @@ const RECIPES = [
       "Season with the MSG and salt to taste. Go easy on the salt, since the sausage and bouillon are already salty.",
       "Garnish with the scallions and serve."
     ],
-    tip: "MSG’s bad reputation has been debunked: controlled studies have not found consistent ill effects from normal amounts, and the FDA considers it safe. The same glutamate is naturally in tomatoes, mushrooms, parmesan and many other foods."
+    tip: "MSG’s bad reputation has been debunked: controlled studies have not found consistent ill effects from normal amounts, and the FDA considers it safe. The same glutamate is naturally in tomatoes, mushrooms, parmesan and many other foods.",
+    trivia: "Why is everything diced? Small, even pieces cook fast in a hot pan, mix evenly with the rice, and give you a bit of everything in each bite. Cooking for yourself? You don’t have to dice it all. Slice the sausage or leave the onion chunky if you like, and just give bigger pieces a little more time."
   },
   {
     id: "egg-flower-soup",
